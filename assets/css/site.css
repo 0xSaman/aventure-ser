@@ -4,7 +4,7 @@ img{max-width:100%}
 @media (max-width:720px){
   h1{font-size:44px!important;line-height:1.02!important}
   h2{font-size:32px!important}
-  .card-flutuante{left:12px!important;top:12px!important;max-width:200px!important}
+  .card-flutuante{left:12px!important;top:12px!important;max-width:168px!important}
   .bloco-escuro{padding:36px 22px!important}
   .galeria-passeio{grid-template-columns:1fr!important;grid-template-rows:280px 200px 200px!important}
   .galeria-passeio img{grid-row:auto!important}
