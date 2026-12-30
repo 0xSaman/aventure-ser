@@ -74,13 +74,15 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 
 <aside style="flex: 1 1 320px; min-width: 0; background: #FFFFFF; border: 1px solid #E2DCCB; border-radius: 24px; padding: 28px; box-shadow: 0 16px 40px rgba(16,41,27,0.08)">
 <div style="font-size: 13px; color: #4A5A50; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em">Próxima data</div>
-<div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800; margin-top: 4px">Sáb, 17/01</div>
+<div style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; font-weight: 800; margin-top: 4px">Dom, 17/01</div>
 <fieldset style="border: 0; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 10px">
 <legend style="font-size: 14px; font-weight: 600; margin-bottom: 10px">Escolha a opção</legend>
-<label style="display: flex; justify-content: space-between; align-items: center; border: 2px solid #10291B; border-radius: 14px; padding: 16px; cursor: pointer"><span style="display: flex; gap: 10px; align-items: center"><input type="radio" name="opcao" checked style="width: 18px; height: 18px; accent-color: #10291B">Trilha + rapel</span><strong>R$ 130</strong></label>
-<label style="display: flex; justify-content: space-between; align-items: center; border: 1px solid #D5CDB8; border-radius: 14px; padding: 16px; cursor: pointer"><span style="display: flex; gap: 10px; align-items: center"><input type="radio" name="opcao" style="width: 18px; height: 18px; accent-color: #10291B">Só trilha</span><strong>R$ 50</strong></label>
+<label style="display: flex; justify-content: space-between; align-items: center; border: {{ bA }}; border-radius: 14px; padding: 16px; cursor: pointer"><span style="display: flex; gap: 10px; align-items: center"><input type="radio" name="opcao" value="rapel" checked="{{ isA }}" onChange="{{ pickA }}" style="width: 18px; height: 18px; accent-color: #10291B">Trilha + rapel</span><strong>R$ 130</strong></label>
+<label style="display: flex; justify-content: space-between; align-items: center; border: {{ bB }}; border-radius: 14px; padding: 16px; cursor: pointer"><span style="display: flex; gap: 10px; align-items: center"><input type="radio" name="opcao" value="trilha" checked="{{ isB }}" onChange="{{ pickB }}" style="width: 18px; height: 18px; accent-color: #10291B">Só trilha</span><strong>R$ 50</strong></label>
 </fieldset>
-<a href="https://wa.me/5541988940060?text=Quero%20reservar%20o%20Rapel%20Vale%20da%20Utopia%2017%2F01" style="display: block; margin-top: 20px; background: #C8F169; color: #0B1F14; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px; text-decoration: none; text-align: center">Reservar pelo WhatsApp</a>
+<div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px"><span style="font-size: 14px; font-weight: 600">Pessoas</span><div style="display: flex; align-items: center; gap: 14px"><button type="button" aria-label="Menos uma pessoa" onClick="{{ dec }}" data-step="-1" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #10291B; background: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; font-family: inherit; color: #10291B">−</button><span id="pessoas" style="font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 700; min-width: 24px; text-align: center">{{ n }}</span><button type="button" aria-label="Mais uma pessoa" onClick="{{ inc }}" data-step="1" style="width: 44px; height: 44px; border-radius: 999px; border: 1.5px solid #10291B; background: #FFFFFF; font-size: 22px; line-height: 1; cursor: pointer; font-family: inherit; color: #10291B">+</button></div></div>
+<a id="wa-reserva" href="{{ waHref }}" target="_blank" rel="noopener" style="display: block; margin-top: 20px; background: #C8F169; color: #0B1F14; font-weight: 600; font-size: 17px; padding: 16px; border-radius: 999px; text-decoration: none; text-align: center">Montar mensagem no WhatsApp</a>
+<p style="margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: #4A5A50; text-align: center">A mensagem abre pronta no WhatsApp. Você confere e decide quando enviar.</p>
 <p style="margin: 14px 0 0; font-size: 13px; line-height: 1.5; color: #4A5A50; text-align: center">Vagas limitadas · sinal via [Pix] · resposta da Monica em [prazo]</p>
 <div style="margin-top: 24px; padding-top: 20px; border-top: 1px solid #E2DCCB; display: flex; gap: 12px; align-items: center"><img src="/_blob/98db0c7a78045109cbb52498da524d3e" alt="Monica Claure" style="width: 48px; height: 48px; border-radius: 999px; object-fit: cover"><div style="font-size: 14px; line-height: 1.4"><strong>Monica Claure</strong><br><span style="color: #4A5A50">tira suas dúvidas antes de reservar</span></div></div>
 </aside>
@@ -112,9 +114,23 @@ h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif}
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3100}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3200}}'>
 class Component extends DCLogic {
-renderVals() { return {}; }
+renderVals() {
+const st = this.state || {};
+const opt = st.opt || 'rapel';
+const n = st.n || 1;
+const label = opt === 'rapel' ? 'Trilha + rapel (R$ 130 por pessoa)' : 'Só trilha (R$ 50 por pessoa)';
+const msg = 'Olá, Monica! Vim pelo site da Aventure-ser e quero reservar:\n\n• Passeio: Rapel e trilha no Vale da Utopia (Guarda do Embaú/SC)\n• Data: domingo, 17/01\n• Opção: ' + label + '\n• Pessoas: ' + n + '\n\nComo faço para garantir a vaga?';
+return {
+isA: opt === 'rapel', isB: opt === 'trilha',
+bA: opt === 'rapel' ? '2px solid #10291B' : '1px solid #D5CDB8',
+bB: opt === 'trilha' ? '2px solid #10291B' : '1px solid #D5CDB8',
+pickA: () => this.setState({ opt: 'rapel' }), pickB: () => this.setState({ opt: 'trilha' }),
+n: n, dec: () => this.setState({ n: Math.max(1, n - 1) }), inc: () => this.setState({ n: Math.min(20, n + 1) }),
+waHref: 'https://wa.me/5541988940060?text=' + encodeURIComponent(msg)
+};
+}
 }
 </script>
 </body>
