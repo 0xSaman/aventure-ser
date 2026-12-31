@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Painel · Aventure-ser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--escuro:#0B1F14;--verde:#1E3D2A;--verde2:#2E5A3C;--lima:#C8F169;--creme:#F3EFE4;--borda:#E2DCCB;--texto:#13201A;--suave:#5A6A60;--erro:#B3261E}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--creme);color:var(--texto);font:16px/1.5 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:var(--verde2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;cursor:pointer;font-weight:600;text-decoration:none;white-space:nowrap}
+.btn-pri{background:var(--escuro);color:var(--creme)}.btn-pri:hover{background:var(--verde2)}
+.btn-lima{background:var(--lima);color:var(--escuro)}
+.btn-sec{background:#fff;color:var(--escuro);border:1.5px solid var(--borda)}.btn-sec:hover{border-color:var(--verde2)}
+.btn-perigo{background:#fff;color:var(--erro);border:1.5px solid #F0C9C5}
+.btn-ico{width:40px;min-height:40px;padding:0;border-radius:12px;background:#fff;border:1.5px solid var(--borda);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.btn-ico:hover{border-color:var(--verde2)}.btn-ico:disabled{opacity:.35;cursor:default}
+.btn:disabled{opacity:.6;cursor:default}
+label.campo{display:block;font-size:14px;font-weight:600;margin:0 0 16px}
+label.campo small{display:block;font-weight:400;color:var(--suave);margin-top:2px}
+.inp{display:block;width:100%;margin-top:6px;padding:12px 14px;border-radius:12px;border:1.5px solid #D5CDB8;background:#fff;font-size:16px}
+.inp:focus{outline:none;border-color:var(--verde2);box-shadow:0 0 0 3px rgba(46,90,60,.15)}
+textarea.inp{min-height:96px;resize:vertical}
+/* login */
+#tela-login{min-height:100vh;display:grid;place-items:center;padding:24px;background:linear-gradient(rgba(8,26,16,.75),rgba(8,26,16,.85)),url(/assets/img/bg-mata-atlantica.jpg) center/cover}
+.cartao-login{width:100%;max-width:420px;background:var(--creme);border-radius:28px;padding:36px 32px;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.marca{display:flex;align-items:center;gap:10px;font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:22px}
+/* app */
+header.topo{background:var(--escuro);color:var(--creme);position:sticky;top:0;z-index:20}
+header.topo .in{max-width:1180px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:12px;justify-content:space-between}
+header.topo .marca{color:var(--creme);text-decoration:none}
+header.topo .marca small{font-family:Inter,sans-serif;font-weight:500;font-size:13px;color:var(--lima);margin-left:4px}
+nav.abas{background:var(--verde);position:sticky;top:64px;z-index:19}
+nav.abas .in{max-width:1180px;margin:0 auto;padding:0 12px;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav.abas button{background:none;border:0;color:#D5DCD3;padding:14px 14px;cursor:pointer;font-weight:600;font-size:15px;white-space:nowrap;border-bottom:3px solid transparent}
+nav.abas button[aria-selected=true]{color:#fff;border-bottom-color:var(--lima)}
+main{max-width:1180px;margin:0 auto;padding:28px 20px 80px}
+.cab{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin-bottom:20px}
+.cab h2{font-size:34px}.cab p{margin:4px 0 0;color:var(--suave);max-width:640px}
+.lista{display:flex;flex-direction:column;gap:10px}
+.item{background:#fff;border:1px solid var(--borda);border-radius:18px;padding:12px;display:flex;align-items:center;gap:14px}
+.item.oculto{opacity:.55}
+.item .mini{width:64px;height:64px;border-radius:12px;object-fit:cover;flex:0 0 64px;background:#E3EBDC;display:flex;align-items:center;justify-content:center}
+.item .info{flex:1;min-width:0}
+.item .info b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .info span{display:block;color:var(--suave);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.item .acoes{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.item .info b .selo,.selo{display:inline-block;width:auto;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:#E3EBDC;color:var(--verde);margin-left:6px;vertical-align:middle}
+.selo.cinza{background:#EEE;color:#666}
+.vazio{background:#fff;border:1.5px dashed #D5CDB8;border-radius:18px;padding:32px;text-align:center;color:var(--suave)}
+.subtit{margin:28px 0 10px;font-size:14px;font-weight:600;color:var(--suave);text-transform:uppercase;letter-spacing:.08em}
+.grupo{background:#fff;border:1px solid var(--borda);border-radius:22px;padding:24px;margin-bottom:18px}
+.grupo h3{font-size:22px;margin-bottom:16px}
+.grade2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 18px}
+.galeria{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.galeria .ft{position:relative;border-radius:16px;overflow:hidden;background:#fff;border:1px solid var(--borda)}
+.galeria img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.galeria .ft .acoes{display:flex;gap:4px;justify-content:center;padding:8px}
+table.vip{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden;border:1px solid var(--borda)}
+table.vip th,table.vip td{text-align:left;padding:12px 14px;border-bottom:1px solid #EEE9DC;font-size:15px}
+table.vip th{background:#F7F4EC;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--suave)}
+/* editor */
+dialog{border:0;border-radius:24px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 24px);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(8,26,16,.55)}
+dialog form{display:flex;flex-direction:column;max-height:calc(100vh - 24px)}
+dialog .dc{padding:22px 24px 6px;overflow:auto}
+dialog .dr{display:flex;gap:10px;justify-content:flex-end;padding:14px 24px;border-top:1px solid #EEE9DC;background:#FBFAF6}
+dialog h3{font-size:26px;margin-bottom:18px}
+.foto-campo{display:flex;gap:14px;align-items:center;margin-top:6px}
+.foto-campo img,.foto-campo .sem{width:120px;height:90px;border-radius:12px;object-fit:cover;background:#E3EBDC;border:1px solid var(--borda);display:flex;align-items:center;justify-content:center;color:var(--suave);font-size:13px;font-weight:400}
+.icones{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:6px}
+.icones label{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;border:1.5px solid #D5CDB8;background:#fff;cursor:pointer}
+.icones input{position:absolute;opacity:0;pointer-events:none}
+.icones input:checked+span{color:var(--escuro)}
+.icones label:has(input:checked){background:var(--lima);border-color:var(--escuro)}
+.icones label:has(input:focus-visible){box-shadow:0 0 0 3px rgba(46,90,60,.3)}
+#aviso{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--escuro);color:var(--creme);padding:12px 20px;border-radius:999px;font-weight:600;transition:transform .3s;z-index:100;max-width:calc(100vw - 32px)}
+#aviso.on{transform:translateX(-50%) translateY(0)}#aviso.erro{background:var(--erro)}
+.carregando{color:var(--suave);padding:24px 0}
+[hidden]{display:none!important}
+@media (max-width:640px){
+  .cab h2{font-size:28px}.item{flex-wrap:wrap}.item .acoes{width:100%;justify-content:flex-start}
+  header.topo .marca small{display:none}header.topo .marca{font-size:18px;white-space:nowrap}header.topo .btn{padding:8px 14px}.cartao-login{padding:28px 22px}
+  table.vip th:nth-child(3),table.vip td:nth-child(3){display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="tela-carregando" class="carregando" style="text-align:center;padding-top:30vh">Carregando o painel…</div>
+
+<!-- LOGIN -->
+<section id="tela-login" hidden>
+  <div class="cartao-login">
+    <div class="marca"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="16" stroke="#2E5A3C" stroke-width="2"/><path d="M7 24 L14 13 L18 19 L21 15 L27 24 Z" stroke="#2E5A3C" stroke-width="2" stroke-linejoin="round"/></svg>Aventure-ser</div>
+    <h1 style="font-size:30px;margin:22px 0 6px">Painel do site</h1>
+    <p style="margin:0 0 22px;color:var(--suave)">Entre com o seu e-mail para editar a agenda, as fotos e os textos.</p>
+    <form id="form-link">
+      <label class="campo">E-mail<input class="inp" type="email" name="email" required autocomplete="email" placeholder="voce@email.com"></label>
+      <button class="btn btn-pri" style="width:100%" type="submit">Receber link de acesso</button>
+      <p style="font-size:14px;color:var(--suave);margin:14px 0 0">Enviamos um link para o seu e-mail. É só tocar nele para entrar, sem senha.</p>
+    </form>
+    <form id="form-senha" hidden>
+      <label class="campo">E-mail<input class="inp" type="email" name="email" required autocomplete="email"></label>
+      <label class="campo">Senha<input class="inp" type="password" name="senha" required autocomplete="current-password"></label>
+      <button class="btn btn-pri" style="width:100%" type="submit">Entrar</button>
+    </form>
+    <p id="msg-login" role="status" style="font-weight:600;margin:14px 0 0;min-height:1em"></p>
+    <button id="trocar-login" type="button" style="background:none;border:0;color:var(--verde2);font-weight:600;cursor:pointer;padding:8px 0;margin-top:6px">Prefiro entrar com senha</button>
+  </div>
+</section>
+
+<!-- SEM PERMISSÃO -->
+<section id="tela-negado" hidden style="min-height:100vh;display:grid;place-items:center;padding:24px">
+  <div class="grupo" style="max-width:440px;text-align:center">
+    <h2 style="font-size:28px;margin-bottom:10px">Sem permissão ainda</h2>
+    <p style="color:var(--suave)">O e-mail <b id="email-negado"></b> entrou, mas não está na lista de quem pode editar o site. Peça para liberarem o seu acesso.</p>
+    <button class="btn btn-sec" data-sair>Sair</button>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="tela-app" hidden>
+  <header class="topo"><div class="in">
+    <a class="marca" href="/admin/"><svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true"><circle cx="17" cy="17" r="16" stroke="#C8F169" stroke-width="2"/><path d="M7 24 L14 13 L18 19 L21 15 L27 24 Z" stroke="#C8F169" stroke-width="2" stroke-linejoin="round"/></svg>Aventure-ser <small>painel</small></a>
+    <div style="display:flex;gap:8px">
+      <a class="btn btn-lima" href="/" target="_blank" rel="noopener">Ver site ↗</a>
+      <button class="btn" style="background:transparent;color:#D5DCD3;border:1.5px solid #2E5A3C" data-sair>Sair</button>
+    </div>
+  </div></header>
+  <nav class="abas" aria-label="Seções do painel"><div class="in" id="abas" role="tablist"></div></nav>
+  <main id="conteudo"></main>
+</div>
+
+<dialog id="editor"><form method="dialog" id="form-editor">
+  <div class="dc"><h3 id="editor-titulo"></h3><div id="editor-campos"></div></div>
+  <div class="dr"><button class="btn btn-sec" value="cancelar" type="button" id="editor-cancelar">Cancelar</button><button class="btn btn-pri" type="submit" id="editor-salvar">Salvar</button></div>
+</form></dialog>
+
+<div id="aviso" role="status" aria-live="polite"></div>
+
+<script src="/assets/js/config.js"></script>
+<script src="/assets/js/icones.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(function () {
+var CFG = window.AVENTURE_CONFIG || {};
+var $ = function (s, el) { return (el || document).querySelector(s); };
+var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+var ic = function (n, t, c) { return window.aventureIcone(n, t || 22, c || '#1E3D2A'); };
+var mostrar = function (id) { ['tela-carregando', 'tela-login', 'tela-negado', 'tela-app'].forEach(function (t) { $('#' + t).hidden = t !== id; }); };
+var timer;
+function aviso(msg, erro) { var a = $('#aviso'); a.textContent = msg; a.className = 'on' + (erro ? ' erro' : ''); clearTimeout(timer); timer = setTimeout(function () { a.className = ''; }, erro ? 6000 : 3000); }
+function hoje() { var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function dataBR(iso) { if (!iso) return 'sem data'; var p = iso.split('-'); var dias = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb']; var d = new Date(+p[0], p[1] - 1, +p[2]); return dias[d.getDay()] + ', ' + p[2] + '/' + p[1] + '/' + p[0]; }
+
+if (!CFG.supabaseUrl || CFG.supabaseUrl.indexOf('SEU-PROJETO') >= 0) {
+  $('#tela-carregando').innerHTML = '<b>Painel ainda não conectado ao banco.</b><br>Preencha /assets/js/config.js com a URL e a chave do Supabase.';
+  return;
+}
+var sb = window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseKey);
+
+/* ---------- O que dá para editar ---------- */
+var SECOES = {
+  agenda: { nome: 'Agenda', novo: 'Nova data', desc: 'As próximas saídas. Datas que já passaram somem do site sozinhas, e a mais próxima aparece no cartão "Próxima saída" do topo.',
+    campos: [
+      { k: 'data', l: 'Data', t: 'date', req: 1 },
+      { k: 'titulo', l: 'Nome do passeio', req: 1, ph: 'Rapel na cachoeira' },
+      { k: 'local', l: 'Local', ph: 'Treze de Maio/SC' },
+      { k: 'descricao', l: 'Descrição curta', t: 'textarea', ph: 'O que a pessoa vai viver nesse dia' },
+      { k: 'preco', l: 'Valor ou observação', ph: 'R$ 130 · vagas limitadas' },
+      { k: 'icone', l: 'Ícone', t: 'icone' },
+      { k: 'link', l: 'Página com detalhes', ajuda: 'Opcional. Ex.: /passeios/vale-da-utopia.html', ph: '/passeios/...' }],
+    resumo: function (d) { return [d.titulo, dataBR(d.data) + (d.local ? ' · ' + d.local : '')]; } },
+  experiencias: { nome: 'Experiências', novo: 'Nova experiência', desc: 'Os cartões de "O que fazemos". Sem mensagem de WhatsApp, o botão leva para a agenda.',
+    campos: [
+      { k: 'foto', l: 'Foto', t: 'foto' },
+      { k: 'titulo', l: 'Título', req: 1 },
+      { k: 'texto', l: 'Texto', t: 'textarea' },
+      { k: 'icone', l: 'Ícone', t: 'icone' },
+      { k: 'botao', l: 'Texto do botão', ph: 'Quero participar' },
+      { k: 'mensagem', l: 'Mensagem que abre no WhatsApp', ph: 'Olá, Monica! Quero participar do banho de floresta.', ajuda: 'O cliente confere e envia. Deixe em branco para levar à agenda.' }],
+    resumo: function (d) { return [d.titulo, d.texto]; } },
+  destaques: { nome: 'Números do topo', novo: 'Novo número', desc: 'Os destaques abaixo do título principal (seguidores, certificações...). Use até 3 ou 4.',
+    campos: [{ k: 'valor', l: 'Número ou destaque', req: 1, ph: '4.950+' }, { k: 'rotulo', l: 'Legenda', ph: 'seguidores no Instagram' }, { k: 'icone', l: 'Ícone', t: 'icone' }],
+    resumo: function (d) { return [d.valor, d.rotulo]; } },
+  metodo: { nome: 'Nosso jeito', novo: 'Nova etapa', desc: 'As etapas numeradas da seção "Nosso jeito". A numeração segue a ordem da lista.',
+    campos: [{ k: 'titulo', l: 'Etapa', req: 1 }, { k: 'texto', l: 'Texto', t: 'textarea' }, { k: 'icone', l: 'Ícone', t: 'icone' }],
+    resumo: function (d) { return [d.titulo, d.texto]; } },
+  equipe: { nome: 'Equipe', novo: 'Nova pessoa', desc: 'Quem guia os passeios.',
+    campos: [{ k: 'foto', l: 'Foto', t: 'foto' }, { k: 'nome', l: 'Nome', req: 1 }, { k: 'funcao', l: 'Função', ph: 'Instrutor de rapel' }, { k: 'bio', l: 'Sobre', t: 'textarea' }],
+    resumo: function (d) { return [d.nome, d.funcao]; } },
+  depoimentos: { nome: 'Depoimentos', novo: 'Novo depoimento', desc: 'O que os clientes disseram. Peça autorização antes de publicar.',
+    campos: [{ k: 'texto', l: 'Depoimento', t: 'textarea', req: 1 }, { k: 'nome', l: 'Nome', ph: 'Ana P.' }, { k: 'passeio', l: 'Passeio', ph: 'Rapel no Vale da Utopia' }],
+    resumo: function (d) { return [d.nome || 'Sem nome', d.texto]; } },
+  faq: { nome: 'Dúvidas', novo: 'Nova pergunta', desc: 'Perguntas frequentes. A primeira aparece aberta no site.',
+    campos: [{ k: 'pergunta', l: 'Pergunta', req: 1 }, { k: 'resposta', l: 'Resposta', t: 'textarea', req: 1 }],
+    resumo: function (d) { return [d.pergunta, d.resposta]; } },
+  galeria: { nome: 'Galeria', novo: 'Nova foto', desc: 'Fotos da seção do Instagram. Ficam melhor em número par (6 ou 8).',
+    campos: [{ k: 'foto', l: 'Foto', t: 'foto', req: 1 }, { k: 'alt', l: 'Descrição da foto', ajuda: 'Ajuda no Google e para quem usa leitor de tela.', ph: 'Grupo na trilha do Vale da Utopia' }],
+    resumo: function (d) { return [d.alt || 'Foto', '']; } }
+};
+var TEXTOS = [
+  { nome: 'Contato', campos: [
+    { k: 'whatsapp', l: 'WhatsApp (só números, com 55 e DDD)', ph: '5541988940060', ajuda: 'Muda o número de todos os botões do site.' },
+    { k: 'whatsapp_exibicao', l: 'WhatsApp como aparece no rodapé', ph: '(41) 98894-0060' },
+    { k: 'instagram', l: 'Instagram (sem @)', ph: 'aventure_ser' },
+    { k: 'email', l: 'E-mail', ph: 'contato@aventure-ser.com.br' }] },
+  { nome: 'Topo do site', campos: [
+    { k: 'hero_chamada', l: 'Frase acima do título' }, { k: 'hero_titulo', l: 'Título principal' },
+    { k: 'hero_texto', l: 'Texto abaixo do título', t: 'textarea' }, { k: 'hero_foto', l: 'Foto principal', t: 'foto' }] },
+  { nome: 'Títulos das seções', campos: [
+    { k: 'agenda_chamada', l: 'Agenda · frase pequena', ph: 'Agenda de janeiro' }, { k: 'agenda_titulo', l: 'Agenda · título' },
+    { k: 'experiencias_chamada', l: 'Experiências · frase pequena' }, { k: 'experiencias_titulo', l: 'Experiências · título' },
+    { k: 'metodo_chamada', l: 'Nosso jeito · frase pequena' }, { k: 'metodo_titulo', l: 'Nosso jeito · título' },
+    { k: 'equipe_chamada', l: 'Equipe · frase pequena' }, { k: 'equipe_titulo', l: 'Equipe · título' },
+    { k: 'depoimentos_titulo', l: 'Depoimentos · título' }, { k: 'faq_titulo', l: 'Dúvidas · título' }] },
+  { nome: 'Grupos e empresas', campos: [
+    { k: 'grupos_chamada', l: 'Frase pequena' }, { k: 'grupos_titulo', l: 'Título' }, { k: 'grupos_texto', l: 'Texto', t: 'textarea' },
+    { k: 'grupos_lista', l: 'Lista de vantagens', t: 'textarea', ajuda: 'Uma por linha.' }, { k: 'grupos_foto', l: 'Foto', t: 'foto' }] },
+  { nome: 'Lista VIP e rodapé', campos: [
+    { k: 'cta_titulo', l: 'Lista VIP · título' }, { k: 'cta_texto', l: 'Lista VIP · texto', t: 'textarea' }, { k: 'rodape_frase', l: 'Frase do rodapé' }] }
+];
+var ABAS = [['agenda', 'Agenda'], ['experiencias', 'Experiências'], ['galeria', 'Galeria'], ['equipe', 'Equipe'], ['depoimentos', 'Depoimentos'], ['faq', 'Dúvidas'],
+  ['metodo', 'Nosso jeito'], ['destaques', 'Números do topo'], ['textos', 'Textos e contato'], ['vip', 'Lista VIP'], ['conta', 'Minha conta']];
+
+/* ---------- Fotos ---------- */
+function reduzir(arquivo) {
+  return new Promise(function (ok, falha) {
+    var img = new Image(), url = URL.createObjectURL(arquivo);
+    img.onload = function () {
+      var max = 1600, w = img.naturalWidth, h = img.naturalHeight, f = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * f); c.height = Math.round(h * f);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (b) { b ? ok(b) : falha(new Error('Não deu para ler a foto')); }, 'image/jpeg', 0.85);
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); falha(new Error('Esse arquivo não parece uma foto (use JPG ou PNG).')); };
+    img.src = url;
+  });
+}
+async function enviarFoto(arquivo, pasta) {
+  var blob = await reduzir(arquivo);
+  var nome = (pasta || 'fotos') + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.jpg';
+  var r = await sb.storage.from('fotos').upload(nome, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+  if (r.error) throw r.error;
+  return sb.storage.from('fotos').getPublicUrl(nome).data.publicUrl;
+}
+
+/* ---------- Campos de formulário ---------- */
+function campoHTML(c, valor) {
+  var v = valor == null ? '' : valor, req = c.req ? ' required' : '', aj = c.ajuda ? '<small>' + esc(c.ajuda) + '</small>' : '';
+  if (c.t === 'textarea') return '<label class="campo">' + esc(c.l) + aj + '<textarea class="inp" name="' + c.k + '"' + req + ' placeholder="' + esc(c.ph || '') + '">' + esc(v) + '</textarea></label>';
+  if (c.t === 'date') return '<label class="campo">' + esc(c.l) + aj + '<input class="inp" type="date" name="' + c.k + '" value="' + esc(v) + '"' + req + '></label>';
+  if (c.t === 'icone') {
+    var nomes = Object.keys(window.AVENTURE_ICONES), atual = v || nomes[0];
+    return '<div class="campo" style="font-size:14px;font-weight:600;margin-bottom:16px" role="radiogroup" aria-label="' + esc(c.l) + '">' + esc(c.l) + '<div class="icones">' + nomes.map(function (n) {
+      return '<label title="' + esc(window.AVENTURE_ICONES[n].nome) + '"><input type="radio" name="' + c.k + '" value="' + n + '"' + (n === atual ? ' checked' : '') + ' aria-label="' + esc(window.AVENTURE_ICONES[n].nome) + '"><span>' + ic(n, 24, '#1E3D2A') + '</span></label>';
+    }).join('') + '</div></div>';
+  }
+  if (c.t === 'foto') return '<div class="campo" style="font-size:14px;font-weight:600;margin-bottom:16px" data-foto="' + c.k + '">' + esc(c.l) + aj +
+    '<input type="hidden" name="' + c.k + '" value="' + esc(v) + '"' + (c.req ? ' data-req="1"' : '') + '><div class="foto-campo">' +
+    (v ? '<img src="' + esc(v) + '" alt="">' : '<div class="sem">Sem foto</div>') +
+    '<div style="display:flex;flex-direction:column;gap:6px"><label class="btn btn-sec" style="cursor:pointer">' + (v ? 'Trocar foto' : 'Escolher foto') +
+    '<input type="file" accept="image/*" hidden></label>' + (v && !c.req ? '<button type="button" class="btn btn-perigo" data-remover>Remover</button>' : '') + '</div></div></div>';
+  return '<label class="campo">' + esc(c.l) + aj + '<input class="inp" type="text" name="' + c.k + '" value="' + esc(v) + '"' + req + ' placeholder="' + esc(c.ph || '') + '"></label>';
+}
+function ligarFotos(raiz, pasta) {
+  $$('[data-foto]', raiz).forEach(function (box) {
+    if (box.hasAttribute('data-ligado')) return; box.setAttribute('data-ligado', '1');
+    var k = box.getAttribute('data-foto'), hid = box.querySelector('input[type=hidden]');
+    var desenhar = function () {
+      var c = { k: k, l: box.firstChild.textContent, t: 'foto', req: hid.getAttribute('data-req') };
+      var novo = document.createElement('div'); novo.innerHTML = campoHTML(c, hid.value);
+      box.replaceWith(novo.firstChild); ligarFotos(raiz, pasta);
+    };
+    var file = box.querySelector('input[type=file]');
+    file.addEventListener('change', async function () {
+      if (!file.files[0]) return;
+      var lbl = file.parentNode; lbl.firstChild.textContent = 'Enviando…';
+      try { hid.value = await enviarFoto(file.files[0], pasta); desenhar(); aviso('Foto enviada'); }
+      catch (e) { aviso('Erro ao enviar a foto: ' + (e.message || e), true); lbl.firstChild.textContent = 'Tentar de novo'; }
+    });
+    var rem = box.querySelector('[data-remover]');
+    if (rem) rem.addEventListener('click', function () { hid.value = ''; desenhar(); });
+  });
+}
+function lerForm(form, campos) {
+  var d = {}, fd = new FormData(form);
+  campos.forEach(function (c) { d[c.k] = String(fd.get(c.k) || '').trim(); });
+  return d;
+}
+
+/* ---------- Editor de item ---------- */
+var editorAtual = null;
+function abrirEditor(secao, item) {
+  var S = SECOES[secao];
+  editorAtual = { secao: secao, item: item };
+  $('#editor-titulo').textContent = item ? 'Editar' : S.novo;
+  $('#editor-campos').innerHTML = S.campos.map(function (c) { return campoHTML(c, item ? item.dados[c.k] : ''); }).join('');
+  ligarFotos($('#editor-campos'), secao);
+  $('#editor').showModal();
+  var p = $('#editor-campos input:not([type=hidden]):not([type=radio]):not([type=file]), #editor-campos textarea'); if (p) p.focus();
+}
+$('#editor-cancelar').addEventListener('click', function () { $('#editor').close(); });
+$('#form-editor').addEventListener('submit', async function (ev) {
+  ev.preventDefault();
+  var S = SECOES[editorAtual.secao], dados = lerForm(this, S.campos);
+  var falta = S.campos.find(function (c) { return c.req && !dados[c.k]; });
+  if (falta) { aviso('Preencha: ' + falta.l, true); return; }
+  var bt = $('#editor-salvar'); bt.disabled = true; bt.textContent = 'Salvando…';
+  var r;
+  if (editorAtual.item) r = await sb.from('itens').update({ dados: Object.assign({}, editorAtual.item.dados, dados) }).eq('id', editorAtual.item.id);
+  else {
+    var ordem = (cache[editorAtual.secao] || []).reduce(function (m, i) { return Math.max(m, i.ordem); }, -1) + 1;
+    r = await sb.from('itens').insert({ secao: editorAtual.secao, ordem: ordem, dados: dados });
+  }
+  bt.disabled = false; bt.textContent = 'Salvar';
+  if (r.error) { aviso('Não salvou: ' + r.error.message, true); return; }
+  $('#editor').close(); aviso('Salvo! Já está no site.'); abrir(editorAtual.secao);
+});
+
+/* ---------- Listas ---------- */
+var cache = {};
+async function carregarItens(secao) {
+  var r = await sb.from('itens').select('*').eq('secao', secao).order('ordem').order('criado_em');
+  if (r.error) throw r.error;
+  cache[secao] = r.data; return r.data;
+}
+function itemHTML(secao, it, i, total) {
+  var S = SECOES[secao], rs = S.resumo(it.dados), d = it.dados;
+  var mini = d.foto ? '<img class="mini" src="' + esc(d.foto) + '" alt="">' : '<span class="mini">' + ic(d.icone || (secao === 'faq' ? 'estrela' : secao === 'depoimentos' ? 'floresta' : 'trilha'), 28) + '</span>';
+  var passou = secao === 'agenda' && d.data && d.data < hoje();
+  return '<div class="item' + (it.visivel ? '' : ' oculto') + '" data-id="' + it.id + '">' + mini +
+    '<div class="info"><b>' + esc(rs[0] || '(sem título)') + (it.visivel ? '' : '<span class="selo cinza">oculto</span>') + (passou ? '<span class="selo cinza">já passou</span>' : '') + '</b><span>' + esc(rs[1] || '') + '</span></div>' +
+    '<div class="acoes">' + (secao === 'agenda' ? '' : '<button class="btn-ico" data-a="subir" aria-label="Subir"' + (i === 0 ? ' disabled' : '') + '>↑</button><button class="btn-ico" data-a="descer" aria-label="Descer"' + (i === total - 1 ? ' disabled' : '') + '>↓</button>') +
+    '<button class="btn btn-sec" data-a="ver">' + (it.visivel ? 'Ocultar' : 'Mostrar') + '</button><button class="btn btn-sec" data-a="editar">Editar</button><button class="btn btn-perigo" data-a="excluir">Excluir</button></div></div>';
+}
+async function abrirLista(secao) {
+  var S = SECOES[secao], box = $('#conteudo');
+  box.innerHTML = '<div class="cab"><div><h2>' + esc(S.nome) + '</h2><p>' + esc(S.desc) + '</p></div><button class="btn btn-lima" data-novo>+ ' + esc(S.novo) + '</button></div><div class="carregando">Carregando…</div>';
+  $('[data-novo]', box).addEventListener('click', function () { abrirEditor(secao); });
+  var itens;
+  try { itens = await carregarItens(secao); } catch (e) { $('.carregando', box).textContent = 'Erro ao carregar: ' + e.message; return; }
+  var html = '';
+  if (!itens.length) html = '<div class="vazio">Nada aqui ainda. Toque em "+ ' + esc(S.novo) + '" para começar.</div>';
+  else if (secao === 'agenda') {
+    var h = hoje(), por = function (a, b) { return String(a.dados.data).localeCompare(String(b.dados.data)); };
+    var fut = itens.filter(function (i) { return !i.dados.data || i.dados.data >= h; }).sort(por);
+    var pas = itens.filter(function (i) { return i.dados.data && i.dados.data < h; }).sort(por).reverse();
+    html = '<div class="lista">' + (fut.length ? fut.map(function (it, i) { return itemHTML(secao, it, i, fut.length); }).join('') : '<div class="vazio">Nenhuma data futura. O site mostra "Novas datas em breve".</div>') + '</div>';
+    if (pas.length) html += '<p class="subtit">Já aconteceram (não aparecem no site)</p><div class="lista">' + pas.map(function (it, i) { return itemHTML(secao, it, i, pas.length); }).join('') + '</div>';
+  } else if (secao === 'galeria') {
+    html = '<div class="galeria">' + itens.map(function (it, i) {
+      return '<div class="ft' + (it.visivel ? '' : ' oculto') + '" data-id="' + it.id + '" style="' + (it.visivel ? '' : 'opacity:.5') + '"><img src="' + esc(it.dados.foto) + '" alt="' + esc(it.dados.alt || '') + '"><div class="acoes">' +
+        '<button class="btn-ico" data-a="subir" aria-label="Mover para trás"' + (i === 0 ? ' disabled' : '') + '>←</button><button class="btn-ico" data-a="descer" aria-label="Mover para frente"' + (i === itens.length - 1 ? ' disabled' : '') + '>→</button>' +
+        '<button class="btn-ico" data-a="editar" aria-label="Editar">✎</button><button class="btn-ico" data-a="excluir" aria-label="Excluir" style="color:var(--erro)">✕</button></div></div>';
+    }).join('') + '</div>';
+  } else html = '<div class="lista">' + itens.map(function (it, i) { return itemHTML(secao, it, i, itens.length); }).join('') + '</div>';
+  $('.carregando', box).outerHTML = html;
+  $$('[data-a]', box).forEach(function (b) {
+    b.addEventListener('click', function () { acao(secao, b.getAttribute('data-a'), b.closest('[data-id]').getAttribute('data-id')); });
+  });
+}
+async function acao(secao, a, id) {
+  var lista = cache[secao], i = lista.findIndex(function (x) { return x.id === id; }), it = lista[i], r;
+  if (a === 'editar') return abrirEditor(secao, it);
+  if (a === 'excluir') {
+    var nome = SECOES[secao].resumo(it.dados)[0] || 'este item';
+    if (!confirm('Excluir "' + nome + '"? Isso não pode ser desfeito.')) return;
+    r = await sb.from('itens').delete().eq('id', id);
+    if (r.error) return aviso('Não excluiu: ' + r.error.message, true);
+    aviso('Excluído'); return abrir(secao);
+  }
+  if (a === 'ver') {
+    r = await sb.from('itens').update({ visivel: !it.visivel }).eq('id', id);
+    if (r.error) return aviso('Erro: ' + r.error.message, true);
+    aviso(it.visivel ? 'Oculto no site' : 'Visível no site'); return abrir(secao);
+  }
+  if (a === 'subir' || a === 'descer') {
+    var j = a === 'subir' ? i - 1 : i + 1; if (j < 0 || j >= lista.length) return;
+    var nova = lista.slice(); nova.splice(j, 0, nova.splice(i, 1)[0]);
+    var mudou = nova.map(function (x, n) { return { id: x.id, ordem: n, antes: x.ordem }; }).filter(function (x) { return x.ordem !== x.antes; });
+    var res = await Promise.all(mudou.map(function (x) { return sb.from('itens').update({ ordem: x.ordem }).eq('id', x.id); }));
+    var erro = res.find(function (x) { return x.error; });
+    if (erro) aviso('Erro ao reordenar: ' + erro.error.message, true);
+    return abrir(secao);
+  }
+}
+
+/* ---------- Textos ---------- */
+async function abrirTextos() {
+  var box = $('#conteudo');
+  box.innerHTML = '<div class="cab"><div><h2>Textos e contato</h2><p>Títulos, frases e dados de contato que aparecem no site. Altere o que quiser e toque em Salvar no fim de cada bloco.</p></div></div><div class="carregando">Carregando…</div>';
+  var r = await sb.from('textos').select('chave,valor');
+  if (r.error) { $('.carregando', box).textContent = 'Erro: ' + r.error.message; return; }
+  var T = {}; r.data.forEach(function (t) { T[t.chave] = t.valor; });
+  $('.carregando', box).outerHTML = TEXTOS.map(function (g, n) {
+    return '<form class="grupo" data-g="' + n + '"><h3>' + esc(g.nome) + '</h3><div class="grade2">' + g.campos.map(function (c) { return campoHTML(c, T[c.k]); }).join('') +
+      '</div><button class="btn btn-pri" type="submit">Salvar ' + esc(g.nome.toLowerCase()) + '</button></form>';
+  }).join('');
+  $$('form.grupo', box).forEach(function (f) {
+    var g = TEXTOS[+f.getAttribute('data-g')];
+    ligarFotos(f, 'textos');
+    f.addEventListener('submit', async function (ev) {
+      ev.preventDefault();
+      var d = lerForm(f, g.campos);
+      if (d.whatsapp !== undefined) { d.whatsapp = d.whatsapp.replace(/\D/g, ''); if (d.whatsapp && d.whatsapp.length < 12) return aviso('WhatsApp: use 55 + DDD + número, só números.', true); }
+      var linhas = Object.keys(d).map(function (k) { return { chave: k, valor: d[k] }; });
+      var bt = f.querySelector('button[type=submit]'); bt.disabled = true;
+      var res = await sb.from('textos').upsert(linhas, { onConflict: 'chave' });
+      bt.disabled = false;
+      if (res.error) return aviso('Não salvou: ' + res.error.message, true);
+      aviso('Salvo! Já está no site.');
+    });
+  });
+}
+
+/* ---------- Lista VIP ---------- */
+async function abrirVip() {
+  var box = $('#conteudo');
+  box.innerHTML = '<div class="cab"><div><h2>Lista VIP</h2><p>Quem se cadastrou no site para receber a agenda primeiro.</p></div><button class="btn btn-sec" id="baixar-vip" hidden>Baixar planilha (CSV)</button></div><div class="carregando">Carregando…</div>';
+  var r = await sb.from('lista_vip').select('*').order('criado_em', { ascending: false });
+  if (r.error) { $('.carregando', box).textContent = 'Erro: ' + r.error.message; return; }
+  if (!r.data.length) { $('.carregando', box).outerHTML = '<div class="vazio">Ninguém se cadastrou ainda. Os cadastros do formulário "Lista VIP" do site aparecem aqui.</div>'; return; }
+  $('.carregando', box).outerHTML = '<p style="margin:0 0 12px;color:var(--suave)">' + r.data.length + ' pessoa' + (r.data.length > 1 ? 's' : '') + '</p><table class="vip"><thead><tr><th>Nome</th><th>WhatsApp</th><th>Data</th><th></th></tr></thead><tbody>' +
+    r.data.map(function (p) {
+      var num = p.whatsapp.replace(/\D/g, ''); if (num.length <= 11) num = '55' + num;
+      var primeiro = p.nome.split(' ')[0];
+      return '<tr data-id="' + p.id + '"><td>' + esc(p.nome) + '</td><td>' + esc(p.whatsapp) + '</td><td>' + new Date(p.criado_em).toLocaleDateString('pt-BR') + '</td><td style="text-align:right;white-space:nowrap">' +
+        '<a class="btn btn-lima" style="min-height:38px;padding:6px 14px" target="_blank" rel="noopener" href="https://wa.me/' + num + '?text=' + encodeURIComponent('Oi, ' + primeiro + '! Aqui é a Monica, da Aventure-ser. ') + '">Chamar</a> ' +
+        '<button class="btn-ico" data-del aria-label="Excluir ' + esc(p.nome) + '" style="color:var(--erro)">✕</button></td></tr>';
+    }).join('') + '</tbody></table>';
+  var bx = $('#baixar-vip'); bx.hidden = false;
+  bx.addEventListener('click', function () {
+    var csv = 'Nome;WhatsApp;Data\n' + r.data.map(function (p) { return ['"' + p.nome.replace(/"/g, '""') + '"', p.whatsapp, new Date(p.criado_em).toLocaleDateString('pt-BR')].join(';'); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + csv], { type: 'text/csv' })); a.download = 'lista-vip-aventure-ser.csv'; a.click();
+  });
+  $$('[data-del]', box).forEach(function (b) {
+    b.addEventListener('click', async function () {
+      var tr = b.closest('tr'); if (!confirm('Tirar ' + tr.children[0].textContent + ' da lista?')) return;
+      var res = await sb.from('lista_vip').delete().eq('id', tr.getAttribute('data-id'));
+      if (res.error) return aviso('Erro: ' + res.error.message, true);
+      aviso('Removido'); abrirVip();
+    });
+  });
+}
+
+/* ---------- Conta ---------- */
+async function abrirConta() {
+  var u = (await sb.auth.getUser()).data.user;
+  $('#conteudo').innerHTML = '<div class="cab"><div><h2>Minha conta</h2><p>Você entrou como <b>' + esc(u.email) + '</b>.</p></div></div>' +
+    '<form class="grupo" id="form-nova-senha" style="max-width:520px"><h3>Criar ou trocar senha</h3><p style="margin:-6px 0 16px;color:var(--suave)">Opcional. Com senha, você entra sem precisar do link por e-mail.</p>' +
+    '<label class="campo">Nova senha<input class="inp" type="password" name="s1" minlength="8" required autocomplete="new-password"></label>' +
+    '<label class="campo">Repita a senha<input class="inp" type="password" name="s2" minlength="8" required autocomplete="new-password"></label>' +
+    '<button class="btn btn-pri" type="submit">Salvar senha</button></form>';
+  $('#form-nova-senha').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    if (this.s1.value !== this.s2.value) return aviso('As senhas não são iguais.', true);
+    var r = await sb.auth.updateUser({ password: this.s1.value });
+    if (r.error) return aviso('Erro: ' + r.error.message, true);
+    this.reset(); aviso('Senha salva');
+  });
+}
+
+/* ---------- Navegação ---------- */
+function abrir(aba) {
+  $$('#abas button').forEach(function (b) { b.setAttribute('aria-selected', b.getAttribute('data-aba') === aba ? 'true' : 'false'); });
+  if (location.hash !== '#' + aba) history.replaceState(null, '', '#' + aba);
+  window.scrollTo({ top: 0 });
+  if (SECOES[aba]) return abrirLista(aba);
+  if (aba === 'textos') return abrirTextos();
+  if (aba === 'vip') return abrirVip();
+  if (aba === 'conta') return abrirConta();
+}
+$('#abas').innerHTML = ABAS.map(function (a) { return '<button role="tab" data-aba="' + a[0] + '">' + a[1] + '</button>'; }).join('');
+$$('#abas button').forEach(function (b) { b.addEventListener('click', function () { abrir(b.getAttribute('data-aba')); b.scrollIntoView({ inline: 'nearest', block: 'nearest' }); }); });
+
+/* ---------- Login ---------- */
+var modoSenha = false;
+$('#trocar-login').addEventListener('click', function () {
+  modoSenha = !modoSenha; $('#form-link').hidden = modoSenha; $('#form-senha').hidden = !modoSenha; $('#msg-login').textContent = '';
+  this.textContent = modoSenha ? 'Prefiro receber um link por e-mail' : 'Prefiro entrar com senha';
+});
+$('#form-link').addEventListener('submit', async function (ev) {
+  ev.preventDefault();
+  var bt = this.querySelector('button'); bt.disabled = true;
+  var r = await sb.auth.signInWithOtp({ email: this.email.value.trim(), options: { emailRedirectTo: location.origin + '/admin/' } });
+  bt.disabled = false;
+  $('#msg-login').style.color = r.error ? 'var(--erro)' : 'var(--verde2)';
+  $('#msg-login').textContent = r.error ? 'Não deu para enviar: ' + r.error.message : 'Pronto! Abra o e-mail e toque no link para entrar.';
+});
+$('#form-senha').addEventListener('submit', async function (ev) {
+  ev.preventDefault();
+  var r = await sb.auth.signInWithPassword({ email: this.email.value.trim(), password: this.senha.value });
+  if (r.error) { $('#msg-login').style.color = 'var(--erro)'; $('#msg-login').textContent = 'E-mail ou senha incorretos.'; }
+});
+$$('[data-sair]').forEach(function (b) { b.addEventListener('click', async function () { await sb.auth.signOut(); location.hash = ''; mostrar('tela-login'); }); });
+
+var iniciado = false;
+async function entrar(sessao) {
+  if (!sessao) { iniciado = false; return mostrar('tela-login'); }
+  if (iniciado) return; iniciado = true;
+  var r = await sb.rpc('is_admin');
+  if (r.error || !r.data) { $('#email-negado').textContent = sessao.user.email; iniciado = false; return mostrar('tela-negado'); }
+  mostrar('tela-app');
+  var aba = (location.hash || '').slice(1);
+  abrir(ABAS.some(function (a) { return a[0] === aba; }) ? aba : 'agenda');
+}
+sb.auth.onAuthStateChange(function (ev, sessao) { setTimeout(function () { entrar(sessao); }, 0); });
+})();
+</script>
+</body>
+</html>
